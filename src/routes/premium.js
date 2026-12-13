@@ -108,7 +108,7 @@ router.post(
   isAuthenticated,
   allowRoles(["vendor"]),
   async (req, res) => {
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    const clientUrl = process.env.CLIENT_URL;
 
     const session = await stripe.checkout.sessions.create({
       line_items: [
@@ -154,7 +154,7 @@ router.post(
         .send({ message: "Please select a valid premium plan." });
     }
 
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    const clientUrl = process.env.CLIENT_URL;
 
     const session = await stripe.checkout.sessions.create({
       line_items: [

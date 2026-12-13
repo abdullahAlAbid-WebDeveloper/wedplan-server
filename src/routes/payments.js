@@ -45,7 +45,7 @@ router.post(
     const result = await bookingsCollection.insertOne(booking);
     const bookingId = result.insertedId.toString();
 
-    const clientUrl = process.env.CLIENT_URL || "http://localhost:3000";
+    const clientUrl = process.env.CLIENT_URL;
 
     const session = await stripe.checkout.sessions.create({
       line_items: [

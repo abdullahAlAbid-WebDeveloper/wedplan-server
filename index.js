@@ -47,6 +47,117 @@ app.use("/payments", premiumRouter);
 app.use("/admin", adminRouter);
 app.use("/vendors", vendorsRouter);
 
+// A small welcome page for the API root.
+// Opening https://your-server-url/ in a browser shows this page.
+app.get("/", (req, res) => {
+  res.type("html").send(`<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WedPlan API</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #FFFBF7;
+        color: #3F3330;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 560px;
+        padding: 40px 32px;
+        border: 1px solid #EADFD3;
+        border-radius: 20px;
+        background: #ffffff;
+        box-shadow: 0 10px 30px rgba(139, 46, 63, 0.08);
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #F6EDE6;
+        color: #8B2E3F;
+        font-size: 12px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 18px 0 8px;
+        font-size: 30px;
+        color: #8B2E3F;
+      }
+      p {
+        margin: 0 0 24px;
+        color: #7A6A62;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+      a {
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid #EADFD3;
+        color: #3F3330;
+        font-size: 14px;
+        text-decoration: none;
+        transition: background 0.2s, color 0.2s;
+      }
+      a:hover {
+        background: #F6EDE6;
+      }
+      a.primary {
+        border-color: #8B2E3F;
+        background: #8B2E3F;
+        color: #ffffff;
+      }
+      a.primary:hover {
+        background: #742535;
+      }
+      footer {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid #EADFD3;
+        color: #7A6A62;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge">WedPlan API</span>
+      <h1>Server is running</h1>
+      <p>
+        The WedPlan backend is up and connected.<br />
+        Use the links below to check the public endpoints.
+      </p>
+
+      <div class="links">
+        <a class="primary" href="/services">All services</a>
+        <a href="/services?status=approved">Approved services</a>
+        <a href="https://wedplan-teal.vercel.app" target="_blank" rel="noreferrer">
+          WedPlan website
+        </a>
+      </div>
+
+      <footer>WedPlan &middot; Wedding planning made simple</footer>
+    </main>
+  </body>
+</html>`);
+});
+
 // Any unknown route.
 app.use((req, res) => {
   res.status(404).send({ message: "Route not found." });
@@ -66,3 +177,6 @@ const port = process.env.PORT || 5000;
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
+
+
+export default app;
