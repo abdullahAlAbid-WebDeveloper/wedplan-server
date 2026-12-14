@@ -10,25 +10,27 @@ const FREE_SERVICE_LIMIT = 3;
 
 // Adds vendorIsPremium to each service, so the website can show a premium badge.
 async function addPremiumVendorFlag(services) {
-  const vendors = await usersCollection.find({ role: "vendor" }).toArray();
+  const vendors = await usersCollection
+    .find({ role: "vendor", subscriptionPlan: "premium" })
+    .toArray();
 
-  const premiumVendorIds = new Set();
+  const now = new Date();
+  const premiumVendorIds = [];
 
   for (const vendor of vendors) {
     // Premium only counts while the subscription date has not passed.
-    const isPremium =
-      vendor.subscriptionPlan === "premium" &&
-      (!vendor.subscriptionExpiresAt ||
-        new Date(vendor.subscriptionExpiresAt) > new Date());
+    const isExpired =
+      vendor.subscriptionExpiresAt &&
+      new Date(vendor.subscriptionExpiresAt) <= now;
 
-    if (isPremium) {
-      premiumVendorIds.add(vendor._id.toString());
+    if (!isExpired) {
+      premiumVendorIds.push(vendor._id.toString());
     }
   }
 
   return services.map((service) => ({
     ...service,
-    vendorIsPremium: premiumVendorIds.has(String(service.vendorId)),
+    vendorIsPremium: premiumVendorIds.includes(String(service.vendorId)),
   }));
 }
 
@@ -315,7 +317,14 @@ router.patch(
         .send({ message: "You can manage only your own services." });
     }
 
-    const isAvailable = Boolean(req.body.isAvailable);
+    const isAvailable = req.body.isAvailable;
+
+    // Only accept a real true/false value, not a string like "false".
+    if (typeof isAvailable !== "boolean") {
+      return res
+        .status(400)
+        .send({ message: "Please send isAvailable as true or false." });
+    }
 
     await servicesCollection.updateOne(
       { _id: new ObjectId(id) },

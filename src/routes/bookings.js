@@ -14,7 +14,12 @@ const router = Router();
 const FREE_BOOKING_LIMIT = 3;
 
 // Customer creates a booking request.
-router.post("/", isAuthenticated, allowRoles(["customer"]), async (req, res) => {
+// A vendor may also book another vendor's service (the own-service check is below).
+router.post(
+  "/",
+  isAuthenticated,
+  allowRoles(["customer", "vendor"]),
+  async (req, res) => {
   const { serviceId, eventDate, eventLocation, message } = req.body;
 
   if (!ObjectId.isValid(serviceId)) {

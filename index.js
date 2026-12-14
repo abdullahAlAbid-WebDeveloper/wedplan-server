@@ -47,7 +47,7 @@ app.use("/payments", premiumRouter);
 app.use("/admin", adminRouter);
 app.use("/vendors", vendorsRouter);
 
-// A small welcome page for the API root.
+// A small success page for the API root.
 // Opening https://your-server-url/ in a browser shows this page.
 app.get("/", (req, res) => {
   res.type("html").send(`<!DOCTYPE html>
@@ -71,13 +71,29 @@ app.get("/", (req, res) => {
       }
       .card {
         width: 100%;
-        max-width: 560px;
-        padding: 40px 32px;
+        max-width: 520px;
+        padding: 44px 32px;
         border: 1px solid #EADFD3;
         border-radius: 20px;
         background: #ffffff;
         box-shadow: 0 10px 30px rgba(139, 46, 63, 0.08);
         text-align: center;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 74px;
+        height: 74px;
+        margin: 0 auto 22px;
+        border-radius: 50%;
+        background: #E7F6EC;
+        border: 1px solid #BFE6CB;
+      }
+      .check svg {
+        width: 36px;
+        height: 36px;
+        stroke: #2F9E5E;
       }
       .badge {
         display: inline-block;
@@ -90,44 +106,18 @@ app.get("/", (req, res) => {
         text-transform: uppercase;
       }
       h1 {
-        margin: 18px 0 8px;
-        font-size: 30px;
-        color: #8B2E3F;
+        margin: 16px 0 10px;
+        font-size: 28px;
+        color: #3F3330;
       }
       p {
-        margin: 0 0 24px;
+        margin: 0;
         color: #7A6A62;
         font-size: 15px;
         line-height: 1.6;
       }
-      .links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-      }
-      a {
-        padding: 10px 18px;
-        border-radius: 999px;
-        border: 1px solid #EADFD3;
-        color: #3F3330;
-        font-size: 14px;
-        text-decoration: none;
-        transition: background 0.2s, color 0.2s;
-      }
-      a:hover {
-        background: #F6EDE6;
-      }
-      a.primary {
-        border-color: #8B2E3F;
-        background: #8B2E3F;
-        color: #ffffff;
-      }
-      a.primary:hover {
-        background: #742535;
-      }
       footer {
-        margin-top: 28px;
+        margin-top: 30px;
         padding-top: 18px;
         border-top: 1px solid #EADFD3;
         color: #7A6A62;
@@ -137,20 +127,16 @@ app.get("/", (req, res) => {
   </head>
   <body>
     <main class="card">
-      <span class="badge">WedPlan API</span>
-      <h1>Server is running</h1>
-      <p>
-        The WedPlan backend is up and connected.<br />
-        Use the links below to check the public endpoints.
-      </p>
-
-      <div class="links">
-        <a class="primary" href="/services">All services</a>
-        <a href="/services?status=approved">Approved services</a>
-        <a href="https://wedplan-teal.vercel.app" target="_blank" rel="noreferrer">
-          WedPlan website
-        </a>
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
       </div>
+
+      <span class="badge">WedPlan API</span>
+      <h1>Server is Running</h1>
+      <p>The WedPlan backend is up and connected successfully.</p>
 
       <footer>WedPlan &middot; Wedding planning made simple</footer>
     </main>
